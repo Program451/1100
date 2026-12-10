@@ -136,6 +136,7 @@ fun SenimApp(viewModel: SenimViewModel = viewModel()) {
     MainRoleScaffold(
       role = selectedRole,
       baseUrl = settings.baseUrl,
+      apiToken = settings.effectiveApiToken,
       pingState = pingState,
       bankUiState = bankUiState,
       registrationState = registrationState,
@@ -353,6 +354,7 @@ private fun RoleOptionCard(
 private fun MainRoleScaffold(
   role: AppRole,
   baseUrl: String,
+  apiToken: String,
   pingState: ServerPingState,
   bankUiState: BankUiState,
   registrationState: DeviceRegistrationState,
@@ -482,6 +484,7 @@ private fun MainRoleScaffold(
                     NotificationsScreen(
                       userId = role.userId,
                       baseUrl = baseUrl,
+                      apiToken = apiToken,
                       extractedLinks = extractedLinks,
                       checkedNumbers = checkedNumbers,
                       videoCallTips = videoCallTips,

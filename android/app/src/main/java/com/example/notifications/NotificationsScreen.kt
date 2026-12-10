@@ -86,6 +86,7 @@ import java.util.Locale
 fun NotificationsScreen(
   userId: String,
   baseUrl: String,
+  apiToken: String,
   extractedLinks: List<ExtractedNotificationLink>,
   checkedNumbers: List<CheckedNumberItem>,
   videoCallTips: List<VideoCallTipItem>,
@@ -158,6 +159,47 @@ fun NotificationsScreen(
       modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth(),
       verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+      Card(
+        modifier = Modifier.fillMaxWidth().testTag("demo_video_face_check_card"),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+      ) {
+        Column(
+          modifier = Modifier.padding(20.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            Icon(Icons.Outlined.Videocam, contentDescription = null)
+            Text("Учебная проверка видеозвонка", style = MaterialTheme.typography.titleMedium)
+          }
+          Text(
+            "После явного разрешения Android SENIM откроет WhatsApp и проверит один кадр через 8 секунд. Кадр не сохраняется.",
+            style = MaterialTheme.typography.bodyMedium,
+          )
+          Button(
+            onClick = {
+              context.startActivity(
+                Intent(context, VideoFaceCheckActivity::class.java).apply {
+                  putExtra(VideoFaceCheckActivity.EXTRA_BASE_URL, baseUrl)
+                  putExtra(VideoFaceCheckActivity.EXTRA_API_TOKEN, apiToken)
+                  putExtra(VideoFaceCheckActivity.EXTRA_USER_ID, userId)
+                }
+              )
+            },
+          ) {
+            Text("Проверить кадр WhatsApp")
+          }
+          Text(
+            "Демонстрационная база: добровольно предоставленные фотографии участников проекта. Результат не устанавливает личность.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+          )
+        }
+      }
+
       Card(
         modifier = Modifier.fillMaxWidth().testTag("protection_status_card"),
         shape = RoundedCornerShape(20.dp),

@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
     <!-- Видимость установленных браузеров для явного запуска после проверки risk=low -->
     <queries>
@@ -59,6 +61,17 @@
                 <data android:scheme="https" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".notifications.VideoFaceCheckActivity"
+            android:exported="false"
+            android:label="Учебная проверка видеозвонка"
+            android:theme="@style/Theme.MyApplication" />
+
+        <service
+            android:name=".notifications.FaceCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
 
         <!-- Служба чтения уведомлений WhatsApp и Telegram (извлекает только ссылки в памяти) -->
         <service
