@@ -20,6 +20,7 @@ class NumberCheckManager(
     itemId: String,
     userId: String,
     phoneHash: String,
+    phoneNumber: String? = null,
     displaySender: String,
     messengerLabel: String,
     baseUrl: String,
@@ -47,6 +48,7 @@ class NumberCheckManager(
           NumberCheckRequest(
             userId = userId,
             phoneHash = phoneHash,
+            phoneNumber = phoneNumber,
             senderKind = senderKind,
             channel = channel,
             inContacts = inContacts,

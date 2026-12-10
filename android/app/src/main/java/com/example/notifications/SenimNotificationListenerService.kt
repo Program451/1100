@@ -88,6 +88,7 @@ class SenimNotificationListenerService : NotificationListenerService() {
         IncomingMessage(
           senderKey = phoneHash,
           senderName = normalizedPhone,
+          phoneNumber = normalizedPhone,
           text = combinedText,
           timestamp = postedAt,
           source = NotificationSource.SOURCE_NOTIFICATION,

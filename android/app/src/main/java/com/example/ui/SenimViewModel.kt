@@ -33,6 +33,7 @@ import com.example.notifications.LinkWarningNotifier
 import com.example.notifications.MessagePipeline
 import com.example.notifications.NotificationEventsHolder
 import com.example.notifications.NumberCheckManager
+import com.example.notifications.PhoneUtils
 import com.example.notifications.TelegramBotSource
 import com.example.notifications.TelegramPollingState
 import com.example.notifications.VideoCallTipItem
@@ -381,6 +382,7 @@ class SenimViewModel(application: Application) : AndroidViewModel(application) {
         itemId = item.id,
         userId = userId,
         phoneHash = item.phoneHash,
+        phoneNumber = item.displaySender.takeIf(PhoneUtils::looksLikePhoneNumber)?.let(PhoneUtils::normalizePhoneNumber),
         displaySender = item.displaySender,
         messengerLabel = item.messengerLabel,
         baseUrl = current.baseUrl,

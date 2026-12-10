@@ -60,6 +60,7 @@ class SenimCallScreeningService : CallScreeningService() {
         val record =
           NotificationEventsHolder.upsertCheckingNumber(
             phoneHash = phoneHash,
+            phoneNumber = normalizedPhone,
             displaySender = normalizedPhone,
             messengerLabel = CALL_LABEL,
             patternFlags = emptyList(),

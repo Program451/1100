@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
 data class IncomingMessage(
   val senderKey: String,
   val senderName: String,
+  val phoneNumber: String? = null,
   val text: String,
   val timestamp: Long,
   val source: String,
@@ -82,6 +83,8 @@ class DemoChatSource : MessengerSource {
     val trimmed = text.trim()
     if (trimmed.isEmpty()) return
 
+    val normalizedPhone =
+      if (senderKind == "phone") PhoneUtils.normalizePhoneNumber(rawSenderId).takeIf { it.count(Char::isDigit) >= 7 } else null
     val senderKey =
       if (senderKind == "telegram") {
         PhoneUtils.sha256Hex(rawSenderId)
@@ -93,6 +96,7 @@ class DemoChatSource : MessengerSource {
       IncomingMessage(
         senderKey = senderKey,
         senderName = senderName,
+        phoneNumber = normalizedPhone,
         text = trimmed,
         timestamp = System.currentTimeMillis(),
         source = SOURCE_DEMO_CHAT,
@@ -302,6 +306,7 @@ class MessagePipeline(
           NumberCheckRequest(
             userId = userId,
             phoneHash = message.senderKey,
+            phoneNumber = message.phoneNumber,
             senderKind = message.senderKind,
             channel = "message",
             inContacts = message.inContacts,

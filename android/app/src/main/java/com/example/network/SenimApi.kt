@@ -44,6 +44,7 @@ data class LinkCheckResponse(
 data class NumberCheckRequest(
   @Json(name = "user_id") val userId: String,
   @Json(name = "phone_hash") val phoneHash: String,
+  @Json(name = "phone_number") val phoneNumber: String? = null,
   @Json(name = "sender_kind") val senderKind: String = "phone",
   @Json(name = "channel") val channel: String = "message",
   @Json(name = "in_contacts") val inContacts: Boolean = false,
